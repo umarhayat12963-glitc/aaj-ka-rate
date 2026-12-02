@@ -178,7 +178,7 @@ export function pktDateString(d = new Date()): string {
   }).format(d);
 }
 
-// ---- Petrol: dated OGRA windows (latest: 1 Dec 2026 — petrol 310, diesel 341) ----
+// ---- Petrol: dated OGRA windows (latest: 2 Dec 2026 — petrol 310, diesel 340) ----
 const PETROL_WINDOWS: {
   from: string; to: string; petrol: number; diesel: number; source: string;
 }[] = [
@@ -261,6 +261,10 @@ const PETROL_WINDOWS: {
   {
     from: '2026-12-01', to: '2026-12-01', petrol: 310, diesel: 341,
     source: 'OGRA notification announced 30 Nov 2026, effective 1 Dec 2026',
+  },
+  {
+    from: '2026-12-02', to: '2026-12-02', petrol: 310, diesel: 340,
+    source: 'OGRA notification announced 1 Dec 2026, effective 2 Dec 2026',
   },
 ];
 
