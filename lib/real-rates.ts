@@ -142,12 +142,42 @@
 //   Rs 335 (down Rs 2 from Rs 337) (Islamabad Post, PakObserver,
 //   The Express Tribune, Dawn via Feature Pakistan, all reporting
 //   the same OGRA release).
+//   OGRA notification announced 10 Dec 2026, effective 11 Dec 2026:
+//   petrol Rs 315 (unchanged), diesel
+//   Rs 332 (down Rs 3 from Rs 335) (Dawn, Business Recorder,
+//   Daily Times, IPP News, Pakistan Point, Independent Pakistan,
+//   all reporting the same OGRA release; The Express Tribune
+//   reported Rs 333, an outlier — its own "Rs 3 cut" from Rs 335
+//   gives Rs 332, matching the majority).
+//   OGRA notification announced 11 Dec 2026, effective 12 Dec 2026:
+//   petrol Rs 313 (down Rs 2 from Rs 315), diesel
+//   Rs 328 (down Rs 4 from Rs 332) (Islamabad Post, AsiaOne,
+//   PakObserver, 365news, National Courier citing Business
+//   Recorder and The News, all reporting the same OGRA
+//   release). Sources say the rates remain effective until
+//   14 Dec, but the window is still added as one day only,
+//   per the daily framework. No new OGRA notification took
+//   effect on 13 or 14 Dec: the same 11 Dec notification
+//   (petrol Rs 313, diesel Rs 328) remains in force through
+//   14 Dec 2026 (Islamabad Post, Kashmir English, The
+//   Standard, The Global Times, Dawn / Express Tribune via
+//   AbhiPk, all reporting the same OGRA release), so a
+//   one-day 14 Dec window with those figures is added —
+//   this is the notification's own effective period, not a
+//   carried-forward guess.
+//   OGRA notification announced 14 Dec 2026, effective 15 Dec 2026:
+//   petrol Rs 311 (down Rs 2 from Rs 313), diesel
+//   Rs 323 (down Rs 5 from Rs 328) (Business Recorder,
+//   Pakistan Today, Geo News, The Express Tribune, Profit
+//   by Pakistan Today, all reporting the same OGRA release).
 //   Under the daily framework each window is one day only, so
 //   after its day the fallback shows the last verified rate,
 //   dated, instead of a stale rate presented as today's.
-// - Dollar/currency: SBP interbank closing 4 Dec 2026 (SBP
-//   / Business Recorder / Investify / searchable.pk / UrduPoint
-//   / Mettis Global, all Rs 276.35 for USD).
+// - Dollar/currency: SBP interbank closing Friday 11 Dec 2026
+//   Rs 276.26 for USD (exact 276.2646; Business Recorder /
+//   Mettis Global / APP, all agreeing). Interbank market is
+//   closed Sat–Sun, so this Friday close stays in force over
+//   the 12–13 Dec weekend; next SBP close is Mon 14 Dec 2026.
 //   Live FX after that comes from the keyless open.er-api.com
 //   endpoint (updates once a day, poll at most once an hour —
 //   this module caches for 1 hour). Attribution required by that
@@ -155,12 +185,15 @@
 //   Rate API". Live FX is mid-market, not SBP closing, and is
 //   labelled as such. If the fetch fails, the dated SBP seed
 //   below is used as fallback, with its date in the source.
-// - Gold/silver: All Pakistan Sarafa Gems and Jewellers
-//   Association (APSGJA) 2 Nov 2026: 24K Rs 412,136/tola,
-//   silver Rs 5,488/tola (MM News, ProPakistani, Business
-//   Recorder, UrduPoint). 22K is derived as 22/24 of 24K
-//   (Rs 377,791) and is labelled "derived", not a separate
-//   APSGJA announcement.
+// - Gold/silver: All Pakistan Gems and Jewellers Sarafa
+//   Association (APGJSA) Saturday 12 Dec 2026: 24K
+//   Rs 395,536/tola (up Rs 6,400), silver Rs 4,859/tola
+//   (up Rs 90) — Business Recorder, Dunya News, The Nation
+//   and HUM News English all reporting the same APGJSA
+//   figures. No new Sunday 13 Dec APGJSA quotation was
+//   verified, so the 12 Dec rate stays shown with its date.
+//   22K is derived as 22/24 of 24K (Rs 362,575) and is
+//   labelled "derived", not a separate APGJSA announcement.
 // - Lahore sabzi/phal: Market Committee Lahore / PAMRA retail
 //   rate sheet 31 Oct 2026 (the latest sheet available at
 //   research time). Grade A (first) rates are used; where the
@@ -205,7 +238,7 @@ export function pktDateString(d = new Date()): string {
   }).format(d);
 }
 
-// ---- Petrol: dated OGRA windows (latest: 10 Dec 2026 — petrol 315, diesel 335) ----
+// ---- Petrol: dated OGRA windows (latest: 15 Dec 2026 — petrol 311, diesel 323) ----
 const PETROL_WINDOWS: {
   from: string; to: string; petrol: number; diesel: number; source: string;
 }[] = [
@@ -317,6 +350,22 @@ const PETROL_WINDOWS: {
     from: '2026-12-10', to: '2026-12-10', petrol: 315, diesel: 335,
     source: 'OGRA notification announced 9 Dec 2026, effective 10 Dec 2026',
   },
+  {
+    from: '2026-12-11', to: '2026-12-11', petrol: 315, diesel: 332,
+    source: 'OGRA notification announced 10 Dec 2026, effective 11 Dec 2026',
+  },
+  {
+    from: '2026-12-12', to: '2026-12-12', petrol: 313, diesel: 328,
+    source: 'OGRA notification announced 11 Dec 2026, effective 12 Dec 2026',
+  },
+  {
+    from: '2026-12-14', to: '2026-12-14', petrol: 313, diesel: 328,
+    source: 'OGRA notification announced 11 Dec 2026, effective 12–14 Dec 2026 (still in force 14 Dec 2026)',
+  },
+  {
+    from: '2026-12-15', to: '2026-12-15', petrol: 311, diesel: 323,
+    source: 'OGRA notification announced 14 Dec 2026, effective 15 Dec 2026',
+  },
 ];
 
 export function petrolForDate(dateStr: string): { petrol: SourcedPrice; diesel: SourcedPrice } {
@@ -349,7 +398,7 @@ export function petrolForDate(dateStr: string): { petrol: SourcedPrice; diesel: 
 
 // ---- Currency / gold / Lahore: dated seeds (fallback, date in source) ----
 export const FX_SEED: Record<string, { price: number; source: string }> = {
-  usd: { price: 276.35, source: 'SBP interbank closing, 4 Dec 2026 (SBP / Business Recorder / Investify / searchable.pk / UrduPoint / Mettis Global)' },
+  usd: { price: 276.26, source: 'SBP interbank closing, 11 Dec 2026 (Business Recorder / Mettis Global / APP)' },
   gbp: { price: 371.51, source: 'SBP closing, 2 Nov 2026 (UrduPoint / Forex Association)' },
   eur: { price: 310.17, source: 'SBP closing, 2 Nov 2026 (UrduPoint)' },
   sar: { price: 73.88, source: 'Interbank, 2 Nov 2026 (HamariWeb, SBP rates)' },
@@ -357,9 +406,9 @@ export const FX_SEED: Record<string, { price: number; source: string }> = {
 };
 
 export const GOLD_SEED: Record<string, { price: number; source: string }> = {
-  sona24: { price: 412136, source: 'APSGJA, 2 Nov 2026 (MM News / ProPakistani / Business Recorder)' },
-  sona22: { price: 377791, source: 'Derived 22/24 of APSGJA 24K, 2 Nov 2026 — not a separate APSGJA announcement' },
-  chandi: { price: 5488, source: 'APSGJA, 2 Nov 2026 (UrduPoint / Mettis Global)' },
+  sona24: { price: 395536, source: 'APGJSA, 12 Dec 2026 (Business Recorder / Dunya News / The Nation)' },
+  sona22: { price: 362575, source: 'Derived 22/24 of APGJSA 24K, 12 Dec 2026 — not a separate APGJSA announcement' },
+  chandi: { price: 4859, source: 'APGJSA, 12 Dec 2026 (Business Recorder / The Nation)' },
 };
 
 export const LAHORE_SEED: Record<string, { price: number | null; source: string; unit?: string }> = {
