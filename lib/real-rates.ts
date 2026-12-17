@@ -170,6 +170,16 @@
 //   Rs 323 (down Rs 5 from Rs 328) (Business Recorder,
 //   Pakistan Today, Geo News, The Express Tribune, Profit
 //   by Pakistan Today, all reporting the same OGRA release).
+//   OGRA notification announced 15 Dec 2026, effective 16 Dec 2026:
+//   petrol Rs 311 (unchanged), diesel
+//   Rs 319 (down Rs 4 from Rs 323) (PakWheels, Islamabad Post,
+//   PakObserver, Business Recorder via PSX, all reporting the
+//   same OGRA release).
+//   OGRA notification announced 16 Dec 2026, effective 17 Dec 2026:
+//   petrol Rs 306 (down Rs 5 from Rs 311), diesel
+//   Rs 315 (down Rs 4 from Rs 319) (PakWheels, Pakistan Today,
+//   Business Recorder via PSX, Pakistan Point, all reporting the
+//   same OGRA release).
 //   Under the daily framework each window is one day only, so
 //   after its day the fallback shows the last verified rate,
 //   dated, instead of a stale rate presented as today's.
@@ -238,7 +248,7 @@ export function pktDateString(d = new Date()): string {
   }).format(d);
 }
 
-// ---- Petrol: dated OGRA windows (latest: 15 Dec 2026 — petrol 311, diesel 323) ----
+// ---- Petrol: dated OGRA windows (latest: 17 Dec 2026 — petrol 306, diesel 315) ----
 const PETROL_WINDOWS: {
   from: string; to: string; petrol: number; diesel: number; source: string;
 }[] = [
@@ -365,6 +375,14 @@ const PETROL_WINDOWS: {
   {
     from: '2026-12-15', to: '2026-12-15', petrol: 311, diesel: 323,
     source: 'OGRA notification announced 14 Dec 2026, effective 15 Dec 2026',
+  },
+  {
+    from: '2026-12-16', to: '2026-12-16', petrol: 311, diesel: 319,
+    source: 'OGRA notification announced 15 Dec 2026, effective 16 Dec 2026',
+  },
+  {
+    from: '2026-12-17', to: '2026-12-17', petrol: 306, diesel: 315,
+    source: 'OGRA notification announced 16 Dec 2026, effective 17 Dec 2026',
   },
 ];
 
