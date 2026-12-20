@@ -185,6 +185,19 @@
 //   Rs 314 (down Re 1 from Rs 315) (Dawn, Business Recorder,
 //   Aaj News, The Nation, Dunya News, all reporting the
 //   same OGRA release).
+//   OGRA notification announced 18 Dec 2026, effective 19 Dec 2026:
+//   petrol Rs 301 (unchanged), diesel Rs 314 (unchanged)
+//   (Business Recorder, Aaj News, Pakistan Observer, Centreline,
+//   all reporting the same OGRA release). Sources say the rates
+//   remain in effect 19-21 Dec, but the window is still added as
+//   one day only, per the daily framework. No new OGRA
+//   notification took effect on 20 Dec: the same 18 Dec
+//   notification (petrol Rs 301, diesel Rs 314) remains in force
+//   19–21 Dec 2026 (Business Recorder, The Nation, Dunya News,
+//   Express Tribune, all reporting the same OGRA release), so a
+//   one-day 20 Dec window with those figures is added — this is
+//   the notification's own effective period, not a
+//   carried-forward guess.
 //   Under the daily framework each window is one day only, so
 //   after its day the fallback shows the last verified rate,
 //   dated, instead of a stale rate presented as today's.
@@ -253,7 +266,7 @@ export function pktDateString(d = new Date()): string {
   }).format(d);
 }
 
-// ---- Petrol: dated OGRA windows (latest: 18 Dec 2026 — petrol 301, diesel 314) ----
+// ---- Petrol: dated OGRA windows (latest: 20 Dec 2026 — petrol 301, diesel 314) ----
 const PETROL_WINDOWS: {
   from: string; to: string; petrol: number; diesel: number; source: string;
 }[] = [
@@ -392,6 +405,14 @@ const PETROL_WINDOWS: {
   {
     from: '2026-12-18', to: '2026-12-18', petrol: 301, diesel: 314,
     source: 'OGRA notification announced 17 Dec 2026, effective 18 Dec 2026',
+  },
+  {
+    from: '2026-12-19', to: '2026-12-19', petrol: 301, diesel: 314,
+    source: 'OGRA notification announced 18 Dec 2026, effective 19 Dec 2026',
+  },
+  {
+    from: '2026-12-20', to: '2026-12-20', petrol: 301, diesel: 314,
+    source: 'OGRA notification announced 18 Dec 2026, effective 19–21 Dec 2026 (still in force 20 Dec 2026)',
   },
 ];
 
