@@ -213,6 +213,10 @@
 //   petrol Rs 302 (up Re 1 from Rs 301), diesel Rs 313 (unchanged)
 //   (Dawn, Business Recorder, Express Tribune, Aaj News, all
 //   reporting the same OGRA release).
+//   OGRA notification announced 23 Dec 2026, effective 24 Dec 2026:
+//   petrol Rs 303 (up Re 1 from Rs 302), diesel Rs 314 (up Re 1
+//   from Rs 313) (Dawn, Business Recorder, Aaj News, ARY News,
+//   Express Tribune, all reporting the same OGRA release).
 //   Under the daily framework each window is one day only, so
 //   after its day the fallback shows the last verified rate,
 //   dated, instead of a stale rate presented as today's.
@@ -281,7 +285,7 @@ export function pktDateString(d = new Date()): string {
   }).format(d);
 }
 
-// ---- Petrol: dated OGRA windows (latest: 23 Dec 2026 — petrol 302, diesel 313) ----
+// ---- Petrol: dated OGRA windows (latest: 24 Dec 2026 — petrol 303, diesel 314) ----
 const PETROL_WINDOWS: {
   from: string; to: string; petrol: number; diesel: number; source: string;
 }[] = [
@@ -440,6 +444,10 @@ const PETROL_WINDOWS: {
   {
     from: '2026-12-23', to: '2026-12-23', petrol: 302, diesel: 313,
     source: 'OGRA notification announced 22 Dec 2026, effective 23 Dec 2026',
+  },
+  {
+    from: '2026-12-24', to: '2026-12-24', petrol: 303, diesel: 314,
+    source: 'OGRA notification announced 23 Dec 2026, effective 24 Dec 2026',
   },
 ];
 
